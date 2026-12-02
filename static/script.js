@@ -35,10 +35,20 @@ function clearAll() {
   showMessage("Layar kalkulator dibersihkan."); render();
 }
 function backspace() {
-  if (resetOnNextDigit) return;
-  current = current.length > 1 ? current.slice(0,-1) : "0";
-  if (current === "-") current = "0";
-  render();
+    if (resetOnNextDigit) {
+        current = "0";
+        resetOnNextDigit = false;
+    } else {
+        current = current.length > 1
+            ? current.slice(0, -1)
+            : "0";
+
+        if (current === "-") {
+            current = "0";
+        }
+    }
+
+    render();
 }
 async function callApi(operation, a, b=null) {
   const response = await fetch("/api/calculate", {
