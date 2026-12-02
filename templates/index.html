@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Python</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">∑</div>
+      <div>
+        <p class="eyebrow">PYTHON WEB APP</p>
+        <h1>Kalkulator</h1>
+      </div>
+      <span class="status"><i></i> Online</span>
+    </header>
+
+    <section class="calculator-card" aria-label="Kalkulator">
+      <div class="screen">
+        <div class="screen-label">HASIL PERHITUNGAN</div>
+        <div id="expression" class="expression">0</div>
+        <div id="display" class="display" aria-live="polite">0</div>
+      </div>
+
+      <div class="keypad">
+        <button class="key utility" data-action="clear">AC</button>
+        <button class="key utility" data-action="backspace">⌫</button>
+        <button class="key utility" data-operation="percent">%</button>
+        <button class="key operator" data-operation="divide">÷</button>
+
+        <button class="key" data-number="7">7</button>
+        <button class="key" data-number="8">8</button>
+        <button class="key" data-number="9">9</button>
+        <button class="key operator" data-operation="multiply">×</button>
+
+        <button class="key" data-number="4">4</button>
+        <button class="key" data-number="5">5</button>
+        <button class="key" data-number="6">6</button>
+        <button class="key operator" data-operation="subtract">−</button>
+
+        <button class="key" data-number="1">1</button>
+        <button class="key" data-number="2">2</button>
+        <button class="key" data-number="3">3</button>
+        <button class="key operator" data-operation="add">+</button>
+
+        <button class="key utility" data-action="sqrt">√</button>
+        <button class="key" data-number="0">0</button>
+        <button class="key" data-action="decimal">.</button>
+        <button class="key equals" data-action="equals">=</button>
+
+        <button class="key wide utility" data-action="power">xʸ&nbsp; Pangkat</button>
+      </div>
+      <p id="message" class="message" role="status">Pilih angka untuk memulai.</p>
+    </section>
+
+    <section class="history-card">
+      <div class="history-heading">
+        <div>
+          <p class="eyebrow">AKTIVITAS</p>
+          <h2>Riwayat perhitungan</h2>
+        </div>
+        <button id="clear-history" class="clear-history">Hapus riwayat</button>
+      </div>
+      <ul id="history" class="history-list">
+        <li class="empty-history">Belum ada perhitungan.</li>
+      </ul>
+    </section>
+
+    <footer>Dirancang dengan Python Flask · REST API · JSON</footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
